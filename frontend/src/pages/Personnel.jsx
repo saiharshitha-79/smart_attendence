@@ -17,7 +17,7 @@ export default function Personnel() {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/users/');
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/users/`);
       setUsers(res.data);
     } catch (err) {
       console.error("Error fetching users", err);
@@ -27,7 +27,7 @@ export default function Personnel() {
   const handleCreateUser = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:8000/users/', formData);
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/users/`, formData);
       setFormData({ employee_id: '', name: '', email: '', department: '' });
       fetchUsers();
       setStatus({ type: 'success', text: 'User created successfully' });
@@ -74,7 +74,7 @@ export default function Personnel() {
     const base64Image = canvas.toDataURL('image/jpeg');
     
     try {
-      await axios.post('http://localhost:8000/attendance/register', {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/attendance/register`, {
         user_id: activeUserId,
         image_base64: base64Image
       });

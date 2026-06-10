@@ -22,7 +22,7 @@ export default function Dashboard() {
 
   const fetchLogs = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/attendance/logs');
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/attendance/logs`);
       setLogs(res.data);
       
       // Calculate stats
@@ -41,12 +41,13 @@ export default function Dashboard() {
   };
 
   const handleDownloadReport = () => {
-    window.open('http://localhost:8000/hr/report/weekly', '_blank');
+    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+    window.open(`${baseUrl}/hr/report/weekly`, '_blank');
   };
 
   const handleSyncPayroll = async () => {
     try {
-      const res = await axios.post('http://localhost:8000/hr/sync_payroll');
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/hr/sync_payroll`);
       alert(res.data.message);
     } catch (err) {
       alert("Error syncing payroll");

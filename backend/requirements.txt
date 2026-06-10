@@ -6,3 +6,5 @@ psycopg2-binary
 opencv-python
 mediapipe
 python-multipart
+psycopg2
+gunicorn

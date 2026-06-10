@@ -52,7 +52,7 @@ export default function LiveAttendance() {
     const base64Image = canvas.toDataURL('image/jpeg');
     
     try {
-      const res = await axios.post('http://localhost:8000/attendance/mark', {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/attendance/mark`, {
         image_base64: base64Image,
         location_lat: 0,
         location_lon: 0
